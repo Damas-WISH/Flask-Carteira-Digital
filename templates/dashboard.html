@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card p-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h5 class="mb-0">Visão Geral</h5>
+          <small class="text-muted">Resumo das suas finanças</small>
+        </div>
+        <div>
+          <a class="btn btn-outline-primary btn-sm me-2" href="{{ url_for('transactions.add_transaction') }}">Adicionar</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('transactions.list_transactions') }}">Ver transações</a>
+        </div>
+      </div>
+
+      <div class="row gy-3">
+        <div class="col-md-3">
+          <div class="stat-card p-3">
+            <small class="text-muted">Entradas</small>
+            <div class="h5 mt-2">R$ {{ '%.2f'|format(total_entradas) }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card p-3">
+            <small class="text-muted">Gastos</small>
+            <div class="h5 mt-2">R$ {{ '%.2f'|format(total_gastos) }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card p-3">
+            <small class="text-muted">Investimentos</small>
+            <div class="h5 mt-2">R$ {{ '%.2f'|format(total_investimentos) }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card p-3">
+            <small class="text-muted">Saldo</small>
+            <div class="h5 mt-2">R$ {{ '%.2f'|format(saldo) }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <canvas id="flowChart" height="90"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card p-3 shadow-sm">
+      <h6>Últimas movimentações</h6>
+      <table class="table mt-3">
+        <thead>
+          <tr>
+            <th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in transactions[:8] %}
+            <tr>
+              <td>{{ t.date.strftime('%Y-%m-%d') }}</td>
+              <td>{{ t.title }}</td>
+              <td>{{ t.category or '-' }}</td>
+              <td>{{ t.type }}</td>
+              <td>R$ {{ '%.2f'|format(t.amount) }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">Nenhuma movimentação registrada.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const labels = JSON.parse(`{{ chart_labels|tojson }}`);
+const entradas = JSON.parse(`{{ entradas_data|tojson }}`);
+const gastos = JSON.parse(`{{ gastos_data|tojson }}`);
+
+
+  const ctx = document.getElementById('flowChart').getContext('2d');
+  const myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Entradas',
+              data: entradas,
+              borderWidth: 2,
+              tension: 0.3,
+              borderColor: '#22c55e',
+              backgroundColor: 'rgba(34,197,94,0.08)',
+              fill: true,
+            },
+            {
+              label: 'Gastos',
+              data: gastos,
+              borderWidth: 2,
+              tension: 0.3,
+              borderColor: '#ef4444',
+              backgroundColor: 'rgba(239,68,68,0.06)',
+              fill: true,
+            }
+          ]
+      },
+      options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top' }
+          },
+          scales: {
+            y: { beginAtZero: true }
+          }
+      }
+  });
+</script>
+{% endblock %}

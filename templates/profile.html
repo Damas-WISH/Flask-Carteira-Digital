@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm">
+      <h6>Perfil</h6>
+      <p><strong>{{ current_user.name }}</strong></p>
+      <p class="text-muted">{{ current_user.email }}</p>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card p-3 shadow-sm">
+      <h6>Configurações</h6>
+      <p>Implementar edição de perfil se desejar.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
