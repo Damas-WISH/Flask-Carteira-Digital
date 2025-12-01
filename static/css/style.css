@@ -89,21 +89,33 @@ body{
 }
 
 /* ============================
-      TABELAS
+      TABELAS (CORRIGIDO)
 ============================ */
-.table{
-  background:transparent
+.table {
+  background: transparent;
 }
 
-.table thead th{
-  background:transparent;
-  border-bottom:1px solid rgba(255,255,255,0.06);
-  color:#cbd5e1 !important;
+.table thead th {
+  background: transparent;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: #e6eef8 !important;  /* mais forte */
+  font-weight: 600;
 }
 
-.table tbody tr td{
-  vertical-align:middle;
-  color:#e2e8f0;
+/* fundo branco + texto preto = legível */
+.table tbody tr {
+  background: #ffffff;
+  color: #1a1a1a !important;
+}
+
+.table tbody tr td {
+  vertical-align: middle;
+  color: #1a1a1a !important; /* texto escuro */
+}
+
+/* Hover */
+.table tbody tr:hover {
+  background: #f1f5f9;
 }
 
 /* ============================
